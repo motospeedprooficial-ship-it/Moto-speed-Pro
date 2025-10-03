@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Taller</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <style>
+    .card-hover:hover { transform: scale(1.05); transition: 0.2s; }
+  </style>
+</head>
+<body class="container mt-4">
+
+  <h2>🛠 Panel de Control - Taller</h2>
+  <p>Bienvenido, {{ current_user.nombre }} ({{ current_user.rol.nombre }})</p>
+
+  <div class="row mt-4">
+    <!-- Clientes -->
+    <div class="col-md-3 mb-3">
+      <div class="card card-hover text-center">
+        <div class="card-body">
+          <h5 class="card-title">Clientes</h5>
+          <p class="card-text">Gestión de clientes del taller</p>
+          <a href="{{ url_for('clientes') }}" class="btn btn-primary">Ir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vehículos -->
+    <div class="col-md-3 mb-3">
+      <div class="card card-hover text-center">
+        <div class="card-body">
+          <h5 class="card-title">Vehículos</h5>
+          <p class="card-text">Registrar y ver vehículos</p>
+          <a href="{{ url_for('vehiculos') }}" class="btn btn-primary">Ir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Órdenes -->
+    <div class="col-md-3 mb-3">
+      <div class="card card-hover text-center">
+        <div class="card-body">
+          <h5 class="card-title">Órdenes de Taller</h5>
+          <p class="card-text">Crear, editar y ver órdenes</p>
+          <a href="{{ url_for('ordenes') }}" class="btn btn-primary">Ir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- POS -->
+    <div class="col-md-3 mb-3">
+      <div class="card card-hover text-center">
+        <div class="card-body">
+          <h5 class="card-title">POS - Refacciones</h5>
+          <p class="card-text">Registrar ventas de refacciones</p>
+          <a href="{{ url_for('ventas') }}" class="btn btn-primary">Ir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inventario -->
+    <div class="col-md-3 mb-3">
+      <div class="card card-hover text-center">
+        <div class="card-body">
+          <h5 class="card-title">Inventario</h5>
+          <p class="card-text">Gestión de refacciones y stock</p>
+          <a href="{{ url_for('inventario') }}" class="btn btn-primary">Ir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reportes -->
+    <div class="col-md-3 mb-3">
+      <div class="card card-hover text-center">
+        <div class="card-body">
+          <h5 class="card-title">Reportes</h5>
+          <p class="card-text">Ver y descargar reportes</p>
+          <a href="{{ url_for('reportes_ordenes') }}" class="btn btn-primary">Ir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Usuarios (solo admins) -->
+    {% if current_user.rol.nombre == 'Administrador' %}
+    <div class="col-md-3 mb-3">
+      <div class="card card-hover text-center">
+        <div class="card-body">
+          <h5 class="card-title">Usuarios</h5>
+          <p class="card-text">Gestionar usuarios y roles</p>
+          <a href="{{ url_for('listar_usuarios') }}" class="btn btn-primary">Ir</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+</body>
+</html>

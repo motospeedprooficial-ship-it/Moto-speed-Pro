@@ -1,0 +1,41 @@
+<!-- templates/vehiculos.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Gestión de Vehículos</h2>
+
+  <!-- Botón para agregar -->
+  <a href="{{ url_for('vehiculos_add') }}" class="btn btn-success mb-3">➕ Agregar Vehículo</a>
+
+  <!-- Tabla de vehículos -->
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Marca</th>
+        <th>Modelo</th>
+        <th>Año</th>
+        <th>Placas</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for v in vehiculos %}
+      <tr>
+        <td>{{ v.id }}</td>
+        <td>{{ v.cliente.nombre }}</td>
+        <td>{{ v.marca }}</td>
+        <td>{{ v.modelo }}</td>
+        <td>{{ v.anio }}</td>
+        <td>{{ v.placas }}</td>
+        <td>
+          <a href="{{ url_for('vehiculos_edit', id=v.id) }}" class="btn btn-warning btn-sm">✏️ Editar</a>
+          <a href="{{ url_for('vehiculos_delete', id=v.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Seguro de eliminar?')">🗑️ Eliminar</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

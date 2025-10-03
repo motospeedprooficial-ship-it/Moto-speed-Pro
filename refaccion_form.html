@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ 'Editar' if refaccion else 'Agregar' }} Refacción</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+</head>
+<body class="container mt-4">
+
+  <h2>{{ 'Editar' if refaccion else 'Agregar' }} Refacción</h2>
+
+  <form method="POST">
+    <div class="mb-3">
+      <label>Código</label>
+      <input type="text" name="codigo" value="{{ refaccion.codigo if refaccion else '' }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Nombre</label>
+      <input type="text" name="nombre" value="{{ refaccion.nombre if refaccion else '' }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Precio</label>
+      <input type="number" name="precio" step="0.01" value="{{ refaccion.precio if refaccion else '' }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Stock</label>
+      <input type="number" name="stock" value="{{ refaccion.stock if refaccion else 0 }}" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('inventario') }}" class="btn btn-secondary">Cancelar</a>
+  </form>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!-- templates/reporte_ordenes.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>📑 Reporte de Órdenes Terminadas</h2>
+
+  <!-- Filtros -->
+  <form method="GET" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <label>Desde</label>
+      <input type="date" name="desde" class="form-control" value="{{ request.args.get('desde', '') }}">
+    </div>
+    <div class="col-md-4">
+      <label>Hasta</label>
+      <input type="date" name="hasta" class="form-control" value="{{ request.args.get('hasta', '') }}">
+    </div>
+    <div class="col-md-4 align-self-end">
+      <button type="submit" class="btn btn-primary">Filtrar</button>
+      <a href="{{ url_for('reporte_ordenes') }}" class="btn btn-secondary">Limpiar</a>
+    </div>
+  </form>
+
+  <!-- Tabla -->
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Fecha</th>
+        <th>Cliente</th>
+        <th>Vehículo</th>
+        <th>Servicio</th>
+        <th>Costo</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in ordenes %}
+      <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.fecha.strftime("%Y-%m-%d") }}</td>
+        <td>{{ o.vehiculo.cliente.nombre }}</td>
+        <td>{{ o.vehiculo.marca }} {{ o.vehiculo.modelo }} ({{ o.vehiculo.placas }})</td>
+        <td>{{ o.descripcion }}</td>
+        <td>${{ "%.2f"|format(o.costo_estimado) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody

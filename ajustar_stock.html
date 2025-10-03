@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajustar Stock</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+</head>
+<body class="container mt-4">
+
+  <h2>Ajustar Stock - {{ refaccion.nombre }}</h2>
+
+  <form method="POST">
+    <div class="mb-3">
+      <label>Movimiento</label>
+      <select name="tipo" class="form-select" required>
+        <option value="entrada">Entrada (+)</option>
+        <option value="salida">Salida (-)</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label>Cantidad</label>
+      <input type="number" name="cantidad" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Aplicar</button>
+    <a href="{{ url_for('inventario') }}" class="btn btn-secondary">Cancelar</a>
+  </form>
+
+</body>
+</html>

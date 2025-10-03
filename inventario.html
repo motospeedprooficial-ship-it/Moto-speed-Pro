@@ -1,0 +1,45 @@
+<!-- templates/inventario.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario de Refacciones</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+</head>
+<body class="container mt-4">
+
+  <h2>Inventario de Refacciones</h2>
+
+  <!-- Botón agregar -->
+  <a href="{{ url_for('agregar_refaccion') }}" class="btn btn-success mb-3">➕ Agregar Refacción</a>
+
+  <!-- Tabla -->
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ref in refacciones %}
+      <tr>
+        <td>{{ ref.codigo }}</td>
+        <td>{{ ref.nombre }}</td>
+        <td>${{ ref.precio }}</td>
+        <td>{{ ref.stock }}</td>
+        <td>
+          <a href="{{ url_for('editar_refaccion', id=ref.id) }}" class="btn btn-primary btn-sm">Editar</a>
+          <a href="{{ url_for('ajustar_stock', id=ref.id) }}" class="btn btn-warning btn-sm">Stock</a>
+          <a href="{{ url_for('eliminar_refaccion', id=ref.id) }}" class="btn btn-danger btn-sm">Eliminar</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</body>
+</html>

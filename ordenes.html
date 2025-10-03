@@ -1,0 +1,63 @@
+<!-- templates/reportes/ordenes.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reporte de Órdenes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+</head>
+<body class="container mt-4">
+  <h2>Reporte de Órdenes de Taller</h2>
+
+  <!-- Filtros -->
+  <form method="GET" action="{{ url_for('reportes_ordenes') }}" class="row g-3 mb-3">
+    <div class="col-md-3">
+      <label>Estado</label>
+      <select name="estado" class="form-select">
+        <option value="">Todos</option>
+        <option value="pendiente">Pendiente</option>
+        <option value="en_proceso">En Proceso</option>
+        <option value="completada">Completada</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label>Desde</label>
+      <input type="date" name="desde" class="form-control">
+    </div>
+    <div class="col-md-3">
+      <label>Hasta</label>
+      <input type="date" name="hasta" class="form-control">
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+      <button type="submit" class="btn btn-primary">Filtrar</button>
+      <a href="{{ url_for('reporte_ordenes_pdf') }}" class="btn btn-danger ms-2">Descargar PDF</a>
+    </div>
+  </form>
+
+  <!-- Tabla de resultados -->
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Vehículo</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Costo</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for orden in ordenes %}
+      <tr>
+        <td>{{ orden.id }}</td>
+        <td>{{ orden.cliente.nombre }}</td>
+        <td>{{ orden.vehiculo.marca }} {{ orden.vehiculo.modelo }}</td>
+        <td>{{ orden.fecha }}</td>
+        <td>{{ orden.estado }}</td>
+        <td>${{ orden.costo }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
